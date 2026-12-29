@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진로진학 플랫폼: 직업, 학과, 대입 전형을 이어서 찾아보기</title>
+<meta name="description" content="직업을 찾아보고 관련 학과, 대학별 전형, 세특 주제까지 이어서 볼 수 있어요.">
+<style>
+@font-face { font-family: Pretendard; font-weight: 400; font-display: swap; src: url(static/Pretendard-Regular.subset.woff2) format("woff2"); }
+@font-face { font-family: Pretendard; font-weight: 700; font-display: swap; src: url(static/Pretendard-Bold.subset.woff2) format("woff2"); }
+:root { --ink: #15233b; --muted: #44536a; --blue: #1f55c4; --line: #c9d3e0; --soft: #eff3f8; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1rem/1.65 Pretendard, sans-serif; color: var(--ink); word-break: keep-all; }
+main, footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem; }
+.name { margin: 0; padding: 1.5rem 0; font-weight: 700; }
+h1 { margin: 2.5rem 0 .75rem; font-size: clamp(2rem, 7vw, 3rem); line-height: 1.2; letter-spacing: -.02em; }
+.lead { margin: 0 0 1.75rem; font-size: 1.125rem; color: var(--muted); max-width: 32rem; }
+form { display: flex; flex-wrap: wrap; gap: .5rem; }
+label { flex-basis: 100%; font-weight: 700; }
+input, button { font: inherit; min-height: 3rem; border-radius: 6px; }
+input { flex: 1 1 14rem; min-width: 0; padding: 0 1rem; border: 1px solid #6b7a90; color: inherit; }
+button { padding: 0 1.5rem; border: 0; background: var(--blue); color: #fff; font-weight: 700; cursor: pointer; }
+button:hover { background: #17439c; }
+button:disabled, input:disabled { background: var(--soft); color: var(--muted); cursor: default; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+#status { flex-basis: 100%; margin: 0; color: var(--muted); }
+ul { list-style: none; margin: 4rem 0; padding: 0; }
+li { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+h2 { margin: 0 0 .25rem; font-size: 1.25rem; }
+li p { margin: 0; color: var(--muted); }
+a { color: var(--blue); }
+footer { padding-block: 1.5rem 3rem; border-top: 1px solid var(--line); font-size: .9375rem; }
+</style>
+</head>
+<body>
+<main>
+  <p class="name">진로진학 플랫폼</p>
+  <h1>어떤 일을 하고 싶나요?</h1>
+  <p class="lead">직업을 찾아보면 관련 학과, 대학별 전형, 세특 주제까지 이어서 볼 수 있어요.</p>
+  <form id="search">
+    <label for="q">직업 이름</label>
+    <input id="q" name="q" placeholder="예: 개발자, 간호사" required>
+    <button>검색</button>
+    <p id="status" hidden>앱을 준비하고 있어요. 곧 여기서 바로 검색할 수 있어요.</p>
+  </form>
+  <ul>
+    <li><h2 data-page="explore">직업·학과</h2><p>하는 일, 연봉, 전망을 보고 관련 학과로 넘어가요.</p></li>
+    <li><h2 data-page="compare">대입 전형 비교</h2><p>대학 5곳까지 반영 비율과 수능최저를 나란히 비교해요.</p></li>
+    <li><h2 data-page="topics">세특 주제</h2><p>학년과 관심 분야에 맞는 탐구 주제 3개를 추천해요.</p></li>
+  </ul>
+</main>
+<footer>자료: <a href="https://www.career.go.kr">커리어넷</a>, <a href="https://www.academyinfo.go.kr">대학알리미</a></footer>
+<script>
+  // 배포한 Streamlit 앱 주소를 넣으면 검색과 링크가 켜진다. 예: "https://my-app.streamlit.app"
+  const APP_URL = "";
+
+  const form = document.getElementById("search");
+  if (APP_URL) {
+    form.action = APP_URL + "/explore";
+    for (const h of document.querySelectorAll("[data-page]")) {
+      const a = document.createElement("a");
+      a.href = `${APP_URL}/${h.dataset.page}`;
+      a.append(...h.childNodes);
+      h.append(a);
+    }
+  } else {
+    for (const el of form.querySelectorAll("input, button")) el.disabled = true;
+    document.getElementById("status").hidden = false;
+  }
+</script>
+</body>
+</html>

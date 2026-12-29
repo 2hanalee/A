@@ -1,0 +1,36 @@
+[server]
+enableStaticServing = true
+
+[client]
+# 오류 화면에 API 주소나 키가 노출되지 않게 한다. 자세한 내용은 서버 로그에서 확인.
+showErrorDetails = "none"
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#1f55c4"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eff3f8"
+textColor = "#15233b"
+linkColor = "#1f55c4"
+borderColor = "#c9d3e0"
+baseRadius = "6px"
+font = "Pretendard, sans-serif"
+headingFont = "Pretendard, sans-serif"
+headingFontSizes = ["2rem", "1.375rem", "1.125rem"]
+headingFontWeights = [700, 700, 600]
+
+[[theme.fontFaces]]
+family = "Pretendard"
+url = "app/static/Pretendard-Regular.subset.woff2"
+weight = 400
+
+[[theme.fontFaces]]
+family = "Pretendard"
+url = "app/static/Pretendard-SemiBold.subset.woff2"
+weight = 600
+
+[[theme.fontFaces]]
+family = "Pretendard"
+url = "app/static/Pretendard-Bold.subset.woff2"
+weight = 700
