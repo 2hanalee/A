@@ -9,6 +9,7 @@
 import streamlit as st
 
 from utils import career_api as api
+from utils import sample
 from utils.admission_data import load_admission_data, match_universities
 from utils.common_ui import PAGES
 
@@ -78,7 +79,8 @@ def show_job(job_id: str):
     st.title(name)
     if base.get("aptit_name"):
         st.write(base["aptit_name"])
-    st.metric("평균 연봉", api.format_wage(base.get("wage")))
+    if base.get("wage"):
+        st.metric("평균 연봉", api.format_wage(base["wage"]))
     st.header("하는 일")
     st.markdown("\n".join(f"- {api.clean(w.get('work'))}" for w in detail.get("workList") or [])
                 or "등록된 정보가 없어요.")
@@ -97,8 +99,10 @@ def show_major(major_id: str):
         return
     st.title(major["major"])
     left, right = st.columns(2)
-    left.metric("취업률", major["employment"] or "정보 없음")
-    right.metric("첫 직장 월평균 임금", api.format_wage(major["salary"]))
+    if major["employment"]:
+        left.metric("취업률", major["employment"])
+    if major["salary"]:
+        right.metric("첫 직장 월평균 임금", api.format_wage(major["salary"]))
     st.header("배우는 내용")
     st.write(major["summary"] or "등록된 정보가 없어요.")
     related("관련 직업", [j.strip() for j in major["job"].split(",") if j.strip()])
@@ -109,7 +113,7 @@ def show_major(major_id: str):
         by_area = {}
         for school in schools:
             by_area.setdefault(school["area"] or "기타 지역", set()).add(school["schoolName"])
-        with st.expander(f"{len({s['schoolName'] for s in schools})}곳 모두 보기"):
+        with st.expander(f"{len({s['schoolName'] for s in schools})}곳 보기"):
             for area, names in sorted(by_area.items()):
                 st.markdown(f"**{area}**  \n{', '.join(sorted(names))}")
     else:
@@ -157,6 +161,8 @@ def show_search():
                 link(f"**{item['mClass']}**", type=kind, id=item["majorSeq"], q=keyword)
                 st.write(" · ".join(filter(None, [item["lClass"], item["facilName"]])))
 
+
+sample.notice("CAREERNET_API_KEY", "직업·학과 8개씩만 들어 있는 예시 자료예요. 연봉, 취업률, 전망은 없어요.")
 
 try:
     name = params.get("name")

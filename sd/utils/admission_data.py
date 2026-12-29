@@ -9,6 +9,16 @@ import streamlit as st
 DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "admission_2028.csv"
 WEIGHTS = ["교과", "서류", "면접", "논술", "수능", "기타"]
 
+# 막대 색. 흰 글자를 얹으므로 모두 흰색 대비 4.5:1 이상을 유지할 것.
+WEIGHT_COLORS = {
+    "교과": "#1f55c4",
+    "서류": "#0b7a5c",
+    "면접": "#b4480f",
+    "논술": "#7a3fb0",
+    "수능": "#b3264a",
+    "기타": "#56657a",
+}
+
 
 @st.cache_data(show_spinner=False)
 def load_admission_data() -> pd.DataFrame:
@@ -32,7 +42,7 @@ def split_steps(method: str) -> list[tuple[str, str]]:
     steps = []
     for number, part in enumerate(parts, start=1):
         body = re.sub(r"^\d단계\s+", "", part)
-        steps.append((f"{number}단계", re.sub(r"^1단계 ", "1단계 성적 ", body)))
+        steps.append((f"{number}단계", re.sub(r"^1단계 (?!성적)", "1단계 성적 ", body)))
     return steps
 
 

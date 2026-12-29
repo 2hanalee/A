@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>진로진학 플랫폼 체험판</title>
+<meta name="claude:search" content="고등학생이 직업과 학과를 찾아보고 2028 대입 전형을 비교하는 진로 탐색 앱의 체험판. 직업에서 관련 학과, 대학별 반영 비율과 수능최저, 세특 탐구 주제까지 이어서 본다. 흰 바탕에 파란색 버튼과 가로 막대가 있는 화면.">
+<style>
+/*FONTS*/
+:root { color-scheme: light; --ink: #15233b; --muted: #44536a; --blue: #1f55c4; --line: #c9d3e0; --soft: #eff3f8; --on: #dfe8f7; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 1rem/1.6 Pretendard, sans-serif; word-break: keep-all; overflow-wrap: break-word; }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 1rem; }
+nav { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; justify-content: space-between; padding-block: .5rem; max-width: 32rem; margin-left: max(0px, calc(50% - 23rem)); }
+nav a { padding: .6rem .75rem; border-radius: 6px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+nav a[aria-current] { background: var(--on); font-weight: 700; }
+h1 { font-size: 2rem; line-height: 1.25; margin: 2rem 0 .5rem; outline: 0; }
+h2 { font-size: 1.375rem; line-height: 1.3; margin: 2.25rem 0 .75rem; }
+h3 { font-size: 1.125rem; margin: 0 0 .25rem; }
+p { margin: 0 0 .75rem; }
+.muted { color: var(--muted); }
+.info { background: var(--soft); border-radius: 6px; padding: .75rem 1rem; margin: 1rem 0; }
+.err { color: #a3203f; font-weight: 700; }
+.err:empty { display: none; }
+label, legend { display: block; font-weight: 700; margin: 1rem 0 .35rem; padding: 0; }
+fieldset { border: 0; margin: 0; padding: 0; }
+input[type=text], select { width: 100%; min-height: 2.9rem; padding: 0 .9rem; font: inherit; color: inherit; background: #fff; border: 1px solid #6b7a90; border-radius: 6px; }
+input:disabled { background: var(--soft); }
+.seg { display: inline-flex; border: 1px solid #6b7a90; border-radius: 6px; overflow: hidden; }
+.seg label { margin: 0; font-weight: 400; position: relative; }
+.seg label + label { border-left: 1px solid #6b7a90; }
+.seg input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.seg span { display: block; padding: .6rem 1.1rem; }
+.seg input:checked + span { background: var(--on); color: #17439c; font-weight: 700; }
+.seg input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: -3px; }
+button { font: inherit; min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 6px; background: var(--soft); color: var(--ink); cursor: pointer; text-align: left; }
+button:hover { background: var(--on); }
+button.go { background: var(--blue); color: #fff; font-weight: 700; margin-top: 1rem; }
+button.go:hover { background: #17439c; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+.card { border: 1px solid var(--line); border-radius: 6px; padding: 1rem; margin: .75rem 0; }
+.card p:last-child { margin: 0; }
+.card button { font-weight: 700; margin-bottom: .5rem; }
+ul { padding-left: 1.25rem; margin: 0; }
+.list { list-style: none; padding: 0; margin: .5rem 0 0; max-height: 15rem; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; }
+.list button { width: 100%; background: none; border-radius: 0; }
+.list button:hover { background: var(--on); }
+.picked button { background: var(--blue); color: #fff; }
+.picked button:hover { background: #17439c; }
+.key { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.key i { display: inline-block; width: .75rem; height: .75rem; border-radius: 2px; margin-right: .35rem; }
+.track { border-top: 1px solid var(--line); padding: 1rem 0; }
+.head { display: flex; flex-wrap: wrap; gap: .25rem .6rem; align-items: baseline; }
+.min { margin-left: auto; font-size: .875rem; font-weight: 700; padding: .1rem .5rem; border-radius: 4px; border: 1px solid var(--ink); }
+.min.yes { background: var(--ink); color: #fff; }
+.bar { display: flex; gap: 2px; height: 2rem; margin: .6rem 0; border-radius: 4px; overflow: hidden; }
+.bar span { display: flex; align-items: center; justify-content: center; color: #fff; font-size: .875rem; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.track p { margin: 0; color: var(--muted); font-size: .9375rem; }
+.track p b { color: var(--ink); margin-right: .25rem; }
+.track .note { color: var(--ink); font-weight: 700; margin-top: .35rem; }
+footer.wrap { border-top: 1px solid var(--line); margin-top: 3rem; padding-block: 1.25rem 3rem; font-size: .9375rem; }
+footer a { color: var(--blue); }
+h1:focus-visible { outline: none; }
+html { scroll-padding-top: 5rem; }
+</style>
+</head>
+<body>
+<nav aria-label="주 메뉴"><div class="wrap">
+  <a href="#home">홈</a><a href="#explore">직업·학과</a><a href="#compare">대입 비교</a><a href="#topics">세특 주제</a>
+</div></nav>
+<main class="wrap" id="app"></main>
+<footer class="wrap">
+  <p>체험판이에요. 대입 비교는 59개 대학의 자료를 모두 담았고, 직업·학과와 세특 주제는 예시예요.</p>
+  <p>대입 자료: <a href="https://www.academyinfo.go.kr">대학알리미</a>. 원서를 쓰기 전에는 꼭 각 대학의 모집요강을 확인하세요.</p>
+</footer>
+<script>
+{
+const DATA = /*DATA*/;
+const COLORS = /*COLORS*/;
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const unis = [...new Set(DATA.tracks.map(t => t.univ))];
+// 화면을 옮겨도 남아 있어야 하는 입력값
+const state = { kind: "직업", q: "", univ: [], track: "교과", find: "", grade: "", interest: "", career: "", topics: null };
+
+const seg = (name, legend, options, value) => `<fieldset><legend>${legend}</legend><div class="seg">${options.map(([v, t]) =>
+  `<label><input type="radio" name="${name}" id="${name}-${v}" value="${v}" ${v === value ? "checked" : ""}><span>${t}</span></label>`).join("")}</div></fieldset>`;
+const go = (hash, text) => `<button data-go="${hash}">${esc(text)}</button>`;
+const list = kind => kind === "직업" ? DATA.jobs : DATA.majors;
+const link = (kind, name) => { const x = list(kind).find(i => i.name === name); return go(`${kind === "직업" ? "job" : "major"}-${x.id}`, name); };
+
+const searchForm = () => `<form id="search">
+  ${seg("kind", "무엇을 찾을까요?", [["직업", "직업"], ["학과", "학과"]], state.kind)}
+  <label for="q">검색어</label><input type="text" id="q" value="${esc(state.q)}" placeholder="예: 개발자, 간호, 컴퓨터">
+  <button class="go">검색</button><p class="err" role="alert"></p></form>`;
+
+const views = {
+  home: () => `<h1 tabindex="-1">어떤 일을 하고 싶나요?</h1>
+    <p>직업을 찾아보면 관련 학과, 대학별 전형, 세특 주제까지 이어서 볼 수 있어요.</p>${searchForm()}
+    <div class="row">${["개발자", "간호사", "디자이너", "교사"].map(w => `<button data-word="${w}">${w}</button>`).join("")}</div>
+    <h2>이미 정한 게 있다면</h2>
+    <div class="card"><h3>가고 싶은 대학이 있어요</h3><p>대학 5곳까지 반영 비율과 수능최저를 나란히 비교해요.</p>${go("compare", "대입 비교")}</div>
+    <div class="card"><h3>세특 주제가 필요해요</h3><p>학년과 관심 분야를 알려주면 탐구 주제 3개를 추천해요.</p>${go("topics", "세특 주제")}</div>`,
+
+  explore: () => {
+    const word = state.q.replace(/\s/g, "");
+    const hits = list(state.kind).filter(x => !word || [x.name, ...(x.tags || [])].some(t => t.replace(/\s/g, "").includes(word)));
+    const other = state.kind === "직업" ? "학과" : "직업";
+    return `<h1 tabindex="-1">직업·학과 찾기</h1><p class="info">직업과 학과가 8개씩 들어 있는 예시 자료예요.</p>${searchForm()}
+      ${hits.length ? `<h2>${word ? `‘${esc(state.q)}’ ` : "전체 "}${state.kind} ${hits.length}개</h2>` + hits.map(x =>
+        `<div class="card">${link(state.kind, x.name)}<p>${esc(x.field)}</p></div>`).join("")
+      : `<h2>‘${esc(state.q)}’ 검색 결과가 없어요</h2><p>체험판에는 일부만 들어 있어요. 짧은 단어로 찾거나 전체를 살펴보세요.</p>
+        <div class="row"><button data-word="">전체 ${state.kind} 보기</button><button data-kind="${other}">${other}에서 찾기</button></div>`}`;
+  },
+
+  job: x => `<div class="row">${go("explore", "← 검색 결과")}</div><h1 tabindex="-1">${esc(x.name)}</h1><p>${esc(x.field)}</p>
+    <h2>하는 일</h2><ul>${x.work.map(w => `<li>${esc(w)}</li>`).join("")}</ul>
+    <h2>관련 학과</h2><div class="row">${x.majors.map(m => link("학과", m)).join("")}</div>
+    <h2>이어서 해보기</h2><button data-career="${esc(x.name)}">‘${esc(x.name)}’ 진로로 세특 주제 추천받기</button>`,
+
+  major: x => `<div class="row">${go("explore", "← 검색 결과")}</div><h1 tabindex="-1">${esc(x.name)}</h1><p>${esc(x.field)}</p>
+    <h2>배우는 내용</h2><p>${esc(x.summary)}</p>
+    <h2>관련 직업</h2><div class="row">${x.jobs.map(j => link("직업", j)).join("")}</div>
+    <h2>이어서 해보기</h2><button data-univ="${esc(x.universities.join())}">관련 대학 ${x.universities.length}곳의 전형 비교하기</button>
+    <p class="muted" style="margin-top:.5rem">${x.universities.join(", ")}. 대학 전체 전형이에요. 이 학과를 모집하는지는 모집요강에서 확인하세요.</p>
+    <button data-career="${esc(x.jobs[0])}">‘${esc(x.jobs[0])}’ 진로로 세특 주제 추천받기</button>`,
+
+  compare: () => `<h1 tabindex="-1">대입 전형 비교</h1><p>2028학년도 학생부교과·학생부종합 전형이에요. 논술과 정시는 아직 없어요.</p>
+    <label for="find">비교할 대학 (5곳까지)</label><input type="text" id="find" value="${esc(state.find)}" placeholder="대학 이름을 입력하세요" autocomplete="off">
+    <ul class="list" id="options" aria-label="대학 목록"></ul>
+    <div class="row picked" id="picked"></div>
+    ${seg("track", "전형", [["교과", "학생부교과"], ["종합", "학생부종합"]], state.track)}<div id="tracks" aria-live="polite"></div>`,
+
+  topics: () => `<h1 tabindex="-1">세특 주제 추천</h1><p>탐구 주제 3개와 진행 방향을 제안해요.</p>
+    <p class="info">체험판은 AI 대신 정해진 틀에 입력한 내용을 넣어 보여드려요. 입력한 내용은 어디로도 전송되지 않아요.</p>
+    <form id="ask">${seg("grade", "학년", [1, 2, 3].map(n => [`${n}`, `${n}학년`]), state.grade)}
+    <label for="interest">관심 분야나 교과 단원</label><input type="text" id="interest" value="${esc(state.interest)}" placeholder="예: 확률과 통계">
+    <label for="career">희망 진로 (선택)</label><input type="text" id="career" value="${esc(state.career)}" placeholder="예: 간호사">
+    <button class="go">주제 추천받기</button><p class="err" role="alert"></p></form><div id="result"></div>`,
+};
+
+function drawCompare() {
+  const word = state.find.trim(), full = state.univ.length >= 5;
+  const options = unis.filter(u => !state.univ.includes(u) && u.includes(word));
+  // 결과가 아래로 밀리지 않도록, 고른 뒤에는 검색할 때만 목록을 연다.
+  const box = document.getElementById("options"), find = document.getElementById("find");
+  box.hidden = full || (state.univ.length > 0 && !word);
+  find.disabled = full;
+  find.placeholder = full ? "5곳을 모두 골랐어요" : state.univ.length ? "더 추가할 대학 이름을 입력하세요" : "대학 이름을 입력하세요";
+  box.innerHTML = options.map(u => `<li><button data-add="${esc(u)}">${esc(u)}</button></li>`).join("")
+    || `<li style="padding:.6rem 1rem">맞는 대학이 없어요.</li>`;
+  document.getElementById("picked").innerHTML = state.univ.map(u => `<button data-remove="${esc(u)}" aria-label="${esc(u)} 빼기">${esc(u)} ×</button>`).join("");
+  const rows = state.univ.flatMap(u => DATA.tracks.filter(t => t.univ === u && t.type === state.track));
+  const missing = state.univ.filter(u => !rows.some(t => t.univ === u));
+  const used = Object.keys(COLORS).filter(k => rows.some(t => t.weights.some(w => w.key === k)));
+  document.getElementById("tracks").innerHTML = !state.univ.length
+    ? `<p class="info">대학을 고르면 전형마다 반영 비율, 선발 단계, 수능최저를 보여드려요.</p>`
+    : `<h2>학생부${state.track} 전형 ${rows.length}개</h2>
+      ${missing.length ? `<p class="info">${esc(missing.join(", "))}: 등록된 학생부${state.track} 전형이 없어요.</p>` : ""}
+      ${rows.length ? `<div class="key">${used.map(k => `<span><i style="background:${COLORS[k]}"></i>${k}</span>`).join("")}</div><p>막대는 마지막 단계의 반영 비율이에요.</p>` : ""}
+      ${rows.map(t => `<div class="track"><div class="head"><b>${esc(t.univ)}</b><span>${esc(t.name)}</span><span class="min ${t.min === "있음" ? "yes" : ""}">수능최저 ${t.min}</span></div>
+        <div class="bar" role="img" aria-label="최종 반영 비율: ${esc(t.weights.map(w => `${w.label} ${w.value}%`).join(", "))}">${t.weights.map(w =>
+          `<span style="flex:${w.value} 1 0;background:${COLORS[w.key]}">${w.value >= 30 ? esc(w.label) + " " : ""}${w.value}%</span>`).join("")}</div>
+        ${t.steps.map(([n, b]) => `<p><b>${esc(n)}</b> ${esc(b)}</p>`).join("")}${t.note ? `<p class="note">${esc(t.note)}</p>` : ""}</div>`).join("")}`;
+}
+
+function drawTopics() {
+  document.getElementById("result").innerHTML = !state.topics ? "" : `<h2>추천 주제</h2><p>예시 주제예요. 그대로 옮기지 말고 선생님과 상의해 내 탐구로 바꿔보세요.</p>
+    ${state.topics.map(t => `<div class="card"><h3>${esc(t.title)}</h3><p><b>탐구 방향</b><br>${esc(t.direction)}</p><p><b>더 깊이 들어가기</b><br>${esc(t.extension)}</p></div>`).join("")}`;
+}
+
+function render(focus) {
+  const [name, id] = location.hash.slice(1).split("-");
+  const item = name === "job" ? DATA.jobs.find(x => x.id === id) : name === "major" ? DATA.majors.find(x => x.id === id) : null;
+  const view = item ? name : ["explore", "compare", "topics"].includes(name) ? name : "home";
+  app.innerHTML = views[view](item);
+  for (const a of document.querySelectorAll("nav a")) {
+    if (a.hash === `#${item ? "explore" : view}`) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+  if (view === "compare") drawCompare();
+  if (view === "topics") drawTopics();
+  if (focus) { scrollTo(0, 0); app.querySelector("h1").focus({ preventScroll: true }); }
+}
+const open = hash => { if (location.hash === `#${hash}`) render(true); else location.hash = hash; };
+
+app.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const d = b.dataset;
+  if (d.go) open(d.go);
+  else if ("word" in d) { if (d.word) state.kind = "직업"; state.q = d.word; open("explore"); }
+  else if (d.kind) { state.kind = d.kind; open("explore"); }
+  else if (d.career) { state.career = d.career; state.topics = null; open("topics"); }
+  else if (d.univ) { state.univ = d.univ.split(","); state.find = ""; open("compare"); }
+  else if (d.add) { state.univ.push(d.add); state.find = document.getElementById("find").value = ""; drawCompare(); (state.univ.length < 5 ? document.getElementById("find") : document.querySelector("#picked button:last-child")).focus(); }
+  else if (d.remove) { state.univ = state.univ.filter(u => u !== d.remove); drawCompare(); document.getElementById("find").focus(); }
+});
+app.addEventListener("input", e => {
+  const { id, name, value } = e.target;
+  if (id === "find") { state.find = value; drawCompare(); }
+  else if (name === "track") { state.track = value; drawCompare(); }
+  else if (name === "grade") state.grade = value;
+  else if (id === "interest" || id === "career") state[id] = value;
+});
+app.addEventListener("submit", e => {
+  e.preventDefault();
+  const form = e.target, err = form.querySelector(".err");
+  if (form.id === "search") {
+    const word = form.q.value.trim();
+    if (!word) { err.textContent = "검색어를 입력해 주세요."; form.q.focus(); return; }
+    state.kind = form.kind.value; state.q = word; open("explore");
+  } else {
+    const missing = [!state.grade && "학년", !state.interest.trim() && "관심 분야"].filter(Boolean);
+    if (missing.length) { err.textContent = `${missing.join("과 ")}${missing.at(-1) === "학년" ? "을" : "를"} 입력해 주세요.`; return; }
+    err.textContent = "";
+    const fill = s => s.replaceAll("{interest}", state.interest.trim()).replaceAll("{career}", state.career.trim() || "희망 진로");
+    state.topics = DATA.topics.map(t => ({ title: fill(t.title), direction: fill(t.direction), extension: fill(t.extension) }));
+    drawTopics(); document.getElementById("result").scrollIntoView({ block: "start" });
+  }
+});
+addEventListener("hashchange", () => render(true));
+// 새 버전으로 바뀌어도 입력하던 내용을 되살린다.
+const hot = window.claude?.hot;
+hot?.snapshot(() => state);
+const start = saved => { Object.assign(state, saved || {}); render(false); };
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body>
+</html>

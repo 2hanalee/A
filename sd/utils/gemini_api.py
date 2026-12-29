@@ -5,6 +5,8 @@ import logging
 
 import streamlit as st
 
+from utils import sample
+
 MODEL = "gemini-3.5-flash-lite"
 
 log = logging.getLogger(__name__)
@@ -42,6 +44,9 @@ class TopicError(RuntimeError):
 
 def generate_topics(grade: str, career: str, interest: str, topic_type: str) -> list[dict]:
     """[{"title", "direction", "extension"}, ...] 를 반환하고, 실패하면 TopicError."""
+    if sample.is_on("GEMINI_API_KEY"):
+        return sample.generate_topics(career, interest)
+
     # 불러오는 데 오래 걸리므로 실제로 추천을 받을 때만 가져온다.
     import google.generativeai as genai
 

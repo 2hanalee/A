@@ -14,6 +14,8 @@ import xml.etree.ElementTree as ET
 import requests
 import streamlit as st
 
+from utils import sample
+
 JOB_LIST_URL = "https://www.career.go.kr/cnet/front/openapi/jobs.json"
 JOB_DETAIL_URL = "https://www.career.go.kr/cnet/front/openapi/job.json"
 MAJOR_URL = "https://www.career.go.kr/cnet/openapi/getOpenApi"
@@ -73,16 +75,22 @@ def format_wage(value) -> str:
 
 @st.cache_data(ttl=CACHE_TTL, show_spinner=False)
 def search_job(keyword: str) -> list[dict]:
+    if sample.is_on("CAREERNET_API_KEY"):
+        return sample.search_job(keyword)
     return _get_json(JOB_LIST_URL, {"searchJobNm": keyword}).get("jobs") or []
 
 
 @st.cache_data(ttl=CACHE_TTL, show_spinner=False)
 def get_job_detail(job_cd: str) -> dict:
+    if sample.is_on("CAREERNET_API_KEY"):
+        return sample.get_job_detail(job_cd)
     return _get_json(JOB_DETAIL_URL, {"seq": job_cd})
 
 
 @st.cache_data(ttl=CACHE_TTL, show_spinner=False)
 def search_major(keyword: str) -> list[dict]:
+    if sample.is_on("CAREERNET_API_KEY"):
+        return sample.search_major(keyword)
     root = _get_xml({"svcCode": "MAJOR", "searchTitle": keyword})
     fields = ("majorSeq", "lClass", "mClass", "facilName")
     return [{f: clean(c.findtext(f)) for f in fields} for c in root.findall("content")]
@@ -90,6 +98,8 @@ def search_major(keyword: str) -> list[dict]:
 
 @st.cache_data(ttl=CACHE_TTL, show_spinner=False)
 def get_major_detail(major_seq: str) -> dict:
+    if sample.is_on("CAREERNET_API_KEY"):
+        return sample.get_major_detail(major_seq)
     content = _get_xml({"svcCode": "MAJOR_VIEW", "majorSeq": major_seq}).find("content")
     if content is None:
         return {}

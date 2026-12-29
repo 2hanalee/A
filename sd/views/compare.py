@@ -4,8 +4,9 @@ from html import escape
 
 import streamlit as st
 
-from utils.admission_data import WEIGHTS, describe_other, load_admission_data, split_steps
-from utils.common_ui import WEIGHT_COLORS
+from utils.admission_data import (
+    WEIGHT_COLORS, WEIGHTS, describe_other, load_admission_data, split_steps,
+)
 
 
 def track_html(row) -> str:

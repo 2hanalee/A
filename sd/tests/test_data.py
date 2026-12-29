@@ -38,6 +38,8 @@ def test_split_steps():
         ("1단계", "서류 100%(4배수)"), ("2단계", "1단계 성적 50% + 면접 50%")]
     assert split_steps("1단계 학생부(교과) 100%(5배수) / 2단계 학생부(교과) 50% + 면접 50%")[0] == (
         "1단계", "학생부(교과) 100%(5배수)")
+    for method in load_admission_data()["전형방법"]:
+        assert "성적 성적" not in str(split_steps(method))
 
 
 def test_describe_other():

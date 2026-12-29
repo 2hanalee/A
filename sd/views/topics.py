@@ -2,10 +2,12 @@
 
 import streamlit as st
 
+from utils import sample
 from utils.gemini_api import TopicError, generate_topics
 
 st.title("세특 주제 추천")
-st.write("AI가 탐구 주제 3개와 진행 방향을 제안해요.")
+st.write("탐구 주제 3개와 진행 방향을 제안해요.")
+sample.notice("GEMINI_API_KEY", "AI가 연결되지 않아 정해진 틀에 입력한 내용을 넣어 보여드려요.")
 
 with st.form("topic_form"):
     grade = st.segmented_control("학년", ["1학년", "2학년", "3학년"])
@@ -24,7 +26,8 @@ with st.form("topic_form"):
         ["상관없음", "심층 문헌 연구형", "데이터 분석 및 실험형", "사회적 이슈 융합형",
          "프로그램 구현 및 공학적 설계형"],
     )
-    st.write("입력한 내용은 구글 AI로 전송돼요. 이름이나 학번은 적지 마세요.")
+    if not sample.is_on("GEMINI_API_KEY"):
+        st.write("입력한 내용은 구글 AI로 전송돼요. 이름이나 학번은 적지 마세요.")
     submitted = st.form_submit_button("주제 추천받기", type="primary")
 
 if submitted:
@@ -43,7 +46,7 @@ if submitted:
 topics = st.session_state.get("topics")
 if topics:
     st.header("추천 주제")
-    st.write("AI가 만든 내용이라 틀릴 수 있어요. 그대로 옮기지 말고 선생님과 상의해 내 탐구로 바꿔보세요.")
+    st.write("틀린 내용이 있을 수 있어요. 그대로 옮기지 말고 선생님과 상의해 내 탐구로 바꿔보세요.")
     for topic in topics:
         with st.container(border=True):
             st.subheader(topic["title"], anchor=False)
